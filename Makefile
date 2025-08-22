@@ -12,7 +12,7 @@ yellow: pokeyellow.gbc
 versions := red-animorphs blue-animorphs yellow
 
 
-# Header options for rgbfix.
+# Header options for rgbds/rgbfix.
 dmg_opt = -cjsv -k 01 -l 0x33 -m 0x13 -p 0 -r 03
 cgb_opt = -cjsv -k 01 -l 0x33 -m 0x1b -p 0 -r 03
 
@@ -23,7 +23,7 @@ yellow_opt = $(cgb_opt) -t "POKEMON YELLOW"
 
 
 # If your default python is 3, you may want to change this to python27.
-PYTHON := python
+PYTHON := python2
 
 # md5sum -c is used to compare rom hashes. The options may vary across platforms.
 MD5 := md5sum -c --quiet
@@ -79,17 +79,17 @@ $(all_obj): $$*.asm $$($$*_dep)
 	@$(gfx) 2bpp $(2bppq);    $(eval 2bppq :=)
 	@$(gfx) 1bpp $(1bppq);    $(eval 1bppq :=)
 	@$(pic) compress $(picq); $(eval picq  :=)
-	rgbasm -h -o $@ $*.asm
+	rgbds/rgbasm -h -o $@ $*.asm
 
 
 # Link objects together to build a rom.
 
 # Make a symfile for debugging.
-link = rgblink -n poke$*.sym
+link = rgbds/rgblink -n poke$*.sym
 
 poke%.gbc: $$(%_obj)
 	$(link) -o $@ $^
-	rgbfix $($*_opt) $@
+	rgbds/rgbfix $($*_opt) $@
 
 
 clean:
